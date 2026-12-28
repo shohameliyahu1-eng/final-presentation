@@ -380,6 +380,7 @@ TEST2,
 {b:0,fix:1,s2:'bow',h:'',g:[[{k:'morph',w:208,h:208,ms:200},{k:'jump',x:960,y:644,H:60,ms:500}]]}
 ];
 
+const TA={};
 const NOTES=[{"t": "שער"}, {"t": "מבנה הארגון"}, {"t": "מה החטיבה עושה"}, {"t": "המערכת שבחרתי"}, {"t": "שער: הבעיה"}, {"t": "איציק"}, {"t": "שבועיים קודם"}, {"t": "העקבות נעלמו"}, {"t": "היום"}, {"t": "הגדרת הבעיה"}, {"t": "הסיבות"}, {"t": "ההשלכה"}, {"t": "שער: מחקר מתחרים"}, {"t": "השווקים"}, {"t": "אתגר 1"}, {"t": "אתגר 2"}, {"t": "אתגר 3"}, {"t": "אתגר 4"}, {"t": "אתגר 5"}, {"t": "אתגר 6"}, {"t": "שער: מחקר משתמשים"}, {"t": "עם מי דיברתי"}, {"t": "ממצא 1"}, {"t": "ממצא 2"}, {"t": "ציטוט"}, {"t": "ממצא 3"}, {"t": "ממצא 4"}, {"t": "ממצא 5"}, {"t": "המוצר במשפט אחד"}, {"t": "קבוצת המטרה"}, {"t": "מה נכלל"}, {"t": "הערך"}, {"t": "המטרה"}, {"t": "המודל העסקי"}, {"t": "הנחות בסיס"}, {"t": "שער: האפיון"}, {"t": "הכניסה למערכת"}, {"t": "עברו 48 שעות"}, {"t": "שיוך התיק"}, {"t": "המעקב"}, {"t": "הסגירה"}, {"t": "התלונה לא שייכת למחלקה"}, {"t": "ההעברה אושרה"}, {"t": "ההשוואה"}, {"t": "הפיצ'ר לשלב הבא"}, {"t": "בדיקת שמישות"}, {"t": "מה שיניתי"}, {"t": "סרטון"}, {"t": "תודה"}];
 /* ---------- צורות: 160 נקודות לכל צורה, כדי שאפשר יהיה לעבור מאחת לשנייה ---------- */
 const N=160,cache={};
@@ -437,7 +438,10 @@ function prev(){fwd=false;document.body.classList.add('bk');save();if(stp>0)stp-
 /* רשימות ארוכות: לחיצה אחת, והכדור עובר לבד לפי אורך השורה */
 const rdt=()=>{const w=[...document.querySelectorAll(`#s${cur} .a[data-i="${stp}"]`)].map(e=>e.innerText).join(' ').split(/\s+/).length;return Math.max(1300,Math.min(3400,560+w*210))};
 let AE=0;
-function auto(dt){const L=S[cur].au,sl=$('#s'+cur),end=stp>0&&stp==S[cur].g.length-1&&!mv&&!Q.length;AE=end?AE+dt:0;sl.classList.toggle('all',end&&(AE>rdt()||sl.classList.contains('all')));if(!fwd||!L||!L.some(([a,b])=>stp>=a&&stp<b)||mv||Q.length){AW=0;return}if((AW+=dt)>rdt()){next();AT=performance.now()}}
+/* התקדמות לבד לפי קצב הדיבור (קצב.py). pcT = שניות מאז הכניסה לשקף. לחיצה מוקדמת מקדימה גם את כל מה שאחריה. A או ש מכבים ומדליקים */
+let AON=true,pcT=null,pcO=0,pcK='';
+function pace(dt){const X=TA[cur],k=cur+'.'+stp;if(!fwd){pcT=null;pcK=k;return}if(k!=pcK){const same=pcK.split('.')[0]==cur;pcK=k;const x=stp?X[stp-1]:0;if(stp==0&&!same){pcT=0;pcO=0}else if(pcT==null||!same){pcT=x;pcO=0}else pcO=Math.min(0,pcT-x)}if(pcT==null)pcT=stp?X[stp-1]:0;pcT+=dt/1000;if(stp<X.length&&!mv&&!Q.length&&pcT>=X[stp]+pcO){next();AT=performance.now()}}
+function auto(dt){const L=S[cur].au,sl=$('#s'+cur),end=stp>0&&stp==S[cur].g.length-1&&!mv&&!Q.length;AE=end?AE+dt:0;sl.classList.toggle('all',end&&(AE>rdt()||sl.classList.contains('all')));if(AON&&TA[cur]){pace(dt);return}if(!fwd||!L||!L.some(([a,b])=>stp>=a&&stp<b)||mv||Q.length){AW=0;return}if((AW+=dt)>rdt()){next();AT=performance.now()}}
 /* גלילה: דחיפה אחת = צעד אחד. הכדור נמעך לפי הדחיפה, והגלישה של משטח המגע לא מדלגת על שקפים */
 let wa=0,WL=false,wd=0,wt=0,wl=0;
 addEventListener('wheel',e=>{const n=performance.now(),dy=e.deltaY*(e.deltaMode?32:1),d=Math.abs(dy),gap=n-wl;wl=n;if(gap>150){WL=false;wa=0}
@@ -454,7 +458,7 @@ function notes(open){return;if(open){nw=window.open('','notes','width=1100,heigh
  if(!CH0){CH0=1;d.title='הערות לדיבור';d.body.innerHTML='';d.head.innerHTML=`<meta charset="utf-8"><style>*{box-sizing:border-box;margin:0}body{direction:rtl;font:22px/1.55 Arial;background:#0f1d43;color:#fff;padding:26px 34px 60px}#h{display:flex;justify-content:space-between;align-items:baseline;color:#a9b8da;font-size:20px}#h b{font-size:44px;color:#fff;font-variant-numeric:tabular-nums}#h b.o{color:#ff8b52}h1{font-size:28px;margin:14px 0 10px;color:#ff8b52}#s{font-size:36px;line-height:1.5;white-space:pre-line}#f{margin-top:26px;padding-top:18px;border-top:1px solid #31457d;color:#c9d5ef;white-space:pre-line}#n{margin-top:26px;padding:14px 18px;border-radius:10px;background:#1a2b5c;color:#c9d5ef}</style>`;
   d.body.innerHTML='<div id="h"><span id="p"></span><b id="c">00:00</b></div><h1 id="t"></h1><div id="s"></div><div id="f"></div><div id="n"></div>';d.onkeydown=key;if(!T0)T0=Date.now();
   nw.setInterval(()=>{const s=Math.floor((Date.now()-T0)/1000),c=d.getElementById('c');c.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');c.className=s>600?'o':''},500)}
- const q=i=>d.getElementById(i),au=(S[cur].au||[]).some(([a,b])=>stp>=a&&stp<b);
+ const q=i=>d.getElementById(i),au=AON&&TA[cur]?stp<k-1:(S[cur].au||[]).some(([a,b])=>stp>=a&&stp<b);
  q('p').textContent=`שקף ${cur+1} מתוך ${S.length} · לחיצה ${stp+1} מתוך ${k}${au?' · ממשיך לבד':''} · אמורים להיות ב-${n.at}`;q('t').textContent=n.t;q('s').textContent=n.say;q('f').textContent=n.full;q('n').textContent=nx?'השקף הבא: '+nx.t:'זה השקף האחרון';nw.scrollTo(0,0)}
 /* מעבר ישיר לשקף: מקלידים מספר, פותחים רשימה (G), או מדלגים שקף שלם (Shift וחץ) */
 let GN='',GT=0,GM=null;
@@ -469,7 +473,7 @@ function key(e){const k=e.key;if(e.ctrlKey||e.altKey||e.metaKey)return;
  if(GN&&k=='Enter'){e.preventDefault();const n=+GN;gnum('');if(NOTES[n-1])goSlide(n-1);return}if(GN&&(k=='Escape'||k=='Backspace')){e.preventDefault();gnum(k=='Escape'?'':GN.slice(0,-1));return}
  if('gGע'.includes(k)){e.preventDefault();gmenu(!gopen());return}if(gopen()){if(k=='Escape')gmenu(0);e.preventDefault();return}
  if(e.shiftKey&&/^Arrow(Left|Right)$/.test(k)){e.preventDefault();if(!e.repeat)goSlide(cur+(k=='ArrowLeft'?1:-1));return}
- if(['ArrowLeft','ArrowDown',' ','PageDown','Enter'].includes(k)){e.preventDefault();if(!e.repeat)go1()}else if(['ArrowRight','ArrowUp','PageUp'].includes(k)){e.preventDefault();if(!e.repeat)prev()}else if('fFכ'.includes(k))document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();else if('nNמ'.includes(k))notes(1);else if('cCב'.includes(k))theme(document.body.dataset.th=='w'?'b':'w');else if('tTא'.includes(k))T0=Date.now();else if(k=='Home')start()}
+ if(['ArrowLeft','ArrowDown',' ','PageDown','Enter'].includes(k)){e.preventDefault();if(!e.repeat)go1()}else if(['ArrowRight','ArrowUp','PageUp'].includes(k)){e.preventDefault();if(!e.repeat)prev()}else if('fFכ'.includes(k))document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();else if('nNמ'.includes(k))notes(1);else if('cCב'.includes(k))theme(document.body.dataset.th=='w'?'b':'w');else if('aAש'.includes(k))AON=!AON;else if('tTא'.includes(k))T0=Date.now();else if(k=='Home')start()}
 /* סרטון: אם יש ליד המצגת קובץ בשם הזה, הוא נפתח בלחיצה מתוך משולש הפליי: המשולש גדל ברצף אחד עד מסך מלא, והכתום מתחלף בתמונה */
 const VF='video.mp4',VF30='video-light.mp4';let VD=null,VO=null,vT=-1,vP=false;const VMS=1100;let vE=0,vbC='',VL=false;
 function vidInit(){const i=S.findIndex(s=>s.vid),v=Object.assign(document.createElement('video'),{playsInline:true});v.id='vd';v.preload='auto';/* מהדיסק: כתובת חדשה בכל פתיחה, כדי שכרום לא ישתמש בעותק ישן. טעינה שנכשלה: מנסים שוב */let F=VF;const L=n=>{if(n>1)F=VF;v.src=F+(n||location.protocol=='file:'?'?t='+Date.now():'')};let er=0;v.onerror=()=>{if(er<8)setTimeout(()=>{L(++er);v.load()},400)};v.oncanplay=()=>{if(vP&&S[cur].vid&&v.paused&&!v.ended)v.play().catch(()=>0)};/* מחשב בלי האצה לסרטונים מקבל גרסה קלה, 30 תמונות בשנייה */const mc=navigator.mediaCapabilities;(mc?mc.decodingInfo({type:'file',video:{contentType:'video/mp4; codecs="avc1.640032"',width:1920,height:1080,bitrate:3e6,framerate:60}}):Promise.reject()).then(q=>{if(!q.smooth||!q.powerEfficient)F=VF30}).catch(()=>0).then(()=>{if(!v.src)L(0)});const vb=document.createElement('canvas');vb.id='vb';vb.width=vb.height=8;VO=document.createElement('div');VO.id='vo';VD=v;S[i].g.push([{k:'wait',ms:60}]);st.append(vb,v,VO)}
@@ -543,7 +547,8 @@ PR.bow=()=>{if(S2T<60)bwV=fwd&&!!VD&&VD.classList.contains('on')&&VD.currentTime
  const x=j>0?960+(DX-960)*je:1560+(960-1560)*wx,y=FY+(DY-FY)*j-4*215*j*(1-j);
  let h=t<0?'':`<rect width="1920" height="1080" fill="#0f1d43"/><path d="M0 660H1920V1080H0Z" fill="#17285a"/>`;
  const v=bwE(2520,760),mx=(a,b)=>a+(b-a)*v,sx=mx(960,DX),sy=mx(748,424),sr=mx(460,165),sh=mx(62,165),q=sr*.98;if(t>=0){h+=`<g opacity="${light*.27}"><path d="M900 -20H1020L${sx+q} ${sy-sh*.2}H${sx-q}Z" fill="#dce8ff"/><ellipse cx="${sx}" cy="${sy}" rx="${sr}" ry="${sh}" fill="#dce8ff"/></g>`;
- const tx=bwE(1520,380);h+=`<text x="1002" y="470" opacity="${tx}" transform="translate(0 ${(1-tx)*26})" text-anchor="middle" direction="rtl" font-size="300" font-weight="600" letter-spacing="-8" fill="#fff">תודה</text>`;
+ /* כל אות בנפרד: באייפון מילה עברית עם ריווח צפוף מתהפכת */
+ const tx=bwE(1520,380);h+=`<g opacity="${tx}" transform="translate(0 ${(1-tx)*26})" direction="ltr" text-anchor="start" font-size="300" font-weight="600" fill="#fff"><text x="1112.1" y="470">ת</text><text x="1033.4" y="470">ו</text><text x="843" y="470">ד</text><text x="657.1" y="470">ה</text></g>`;
  const e=t>2780?Math.max(0,E.back(cl((t-2780)/320))):0;if(e>0)h+=`<path transform="translate(${DX} ${394-(t>3080?land*40:0)}) scale(${Math.min(1,.5+e*.5)} ${e})" d="M-32 -114A32 32 0 0 1 32 -114L18 -26A18 18 0 0 1 -18 -26Z" fill="#fff"/>`;
  h+=bower(x,y,r,b,O,{s:arr+cr+land,lx:w<1?-.5*(1-w):j>0?.45*(j<1?-1:Math.cos((t-3080)/1700)):0,rot:w<1?(1-wx)*-260:0,lid:b>.6?1:blink,sh:1-Math.min(1,j*5)});
  }const op=t<0?1.329*(1-cs):open;h+=bwDrape(0,op)+bwDrape(1,op)+`<g transform="translate(0 ${-90*(1-cs)})">`;
