@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="he" dir="rtl"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>משוב על השירות: מצגת הגמר</title>
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1"><title>משוב על השירות: מצגת הגמר</title>
 <style>@font-face {
   font-family: 'Google Sans';
   font-style: normal;
@@ -127,6 +127,9 @@ body{transition:background .7s cubic-bezier(.32,.02,.12,1)}
 .pth{position:absolute;left:128px;right:128px;top:868px;direction:rtl;display:grid;grid-template-columns:repeat(5,1fr);column-gap:32px}.pth>div{border-top:2px solid rgba(127,147,196,.45);padding-top:18px;position:relative;opacity:.38;transition:opacity .4s ease .3s}.pth>.p{opacity:.8}.pth>.c{opacity:1}.pth>div:before{content:'';position:absolute;right:0;left:0;top:-3px;height:5px;border-radius:3px;background:#fd5000;transform:scaleX(0);transform-origin:100% 0;transition:transform .5s cubic-bezier(.32,.02,.12,1) .3s}.pth>.c:before{transform:none}.pth b{display:block;font-size:36px;line-height:1.2;font-weight:600;color:#fff}.pth small{display:block;font-size:26px;line-height:1.3;margin-top:4px;color:var(--mu)}
 #og.hard *,.nt #og *{transition:none!important}
 .pun{text-align:center;font-size:76px;line-height:1.1;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+
+/* טלפון וטאבלט בלבד: בלי גלילה ובלי חזרה בדפדפן בהחלקה */
+@media (pointer:coarse){html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:pinch-zoom}}
 .nt *{transition:none!important}
 </style></head><body data-th="b"><div id="st"><div id="pics"></div><svg id="ball" viewBox="0 0 1920 1080"><g id="tr"></g><g id="sg"></g><g id="sg2"></g><g id="B"><path id="bp" fill="#fd5000" fill-rule="evenodd"/><path id="det" fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path id="b2" fill="#fd5000"/><g id="ms"></g><circle id="eye"/><circle id="e2"/><circle id="pu"/><circle id="hl" fill="#fff"/></g></svg><div id="tx"></div></div>
 <script>
@@ -469,7 +472,7 @@ function key(e){const k=e.key;if(e.ctrlKey||e.altKey||e.metaKey)return;
  if(['ArrowLeft','ArrowDown',' ','PageDown','Enter'].includes(k)){e.preventDefault();if(!e.repeat)go1()}else if(['ArrowRight','ArrowUp','PageUp'].includes(k)){e.preventDefault();if(!e.repeat)prev()}else if('fFכ'.includes(k))document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();else if('nNמ'.includes(k))notes(1);else if('cCב'.includes(k))theme(document.body.dataset.th=='w'?'b':'w');else if('tTא'.includes(k))T0=Date.now();else if(k=='Home')start()}
 /* סרטון: אם יש ליד המצגת קובץ בשם הזה, הוא נפתח בלחיצה מתוך משולש הפליי: המשולש גדל ברצף אחד עד מסך מלא, והכתום מתחלף בתמונה */
 const VF='video.mp4',VF30='video-light.mp4';let VD=null,VO=null,vT=-1,vP=false;const VMS=1100;let vE=0,vbC='',VL=false;
-function vidInit(){const i=S.findIndex(s=>s.vid),v=document.createElement('video');v.id='vd';v.preload='auto';/* מהדיסק: כתובת חדשה בכל פתיחה, כדי שכרום לא ישתמש בעותק ישן. טעינה שנכשלה: מנסים שוב */let F=VF;const L=n=>{if(n>1)F=VF;v.src=F+(n||location.protocol=='file:'?'?t='+Date.now():'')};let er=0;v.onerror=()=>{if(er<8)setTimeout(()=>{L(++er);v.load()},400)};v.oncanplay=()=>{if(vP&&S[cur].vid&&v.paused&&!v.ended)v.play().catch(()=>0)};/* מחשב בלי האצה לסרטונים מקבל גרסה קלה, 30 תמונות בשנייה */const mc=navigator.mediaCapabilities;(mc?mc.decodingInfo({type:'file',video:{contentType:'video/mp4; codecs="avc1.640032"',width:1920,height:1080,bitrate:3e6,framerate:60}}):Promise.reject()).then(q=>{if(!q.smooth||!q.powerEfficient)F=VF30}).catch(()=>0).then(()=>{if(!v.src)L(0)});const vb=document.createElement('canvas');vb.id='vb';vb.width=vb.height=8;VO=document.createElement('div');VO.id='vo';VD=v;S[i].g.push([{k:'wait',ms:60}]);st.append(vb,v,VO)}
+function vidInit(){const i=S.findIndex(s=>s.vid),v=Object.assign(document.createElement('video'),{playsInline:true});v.id='vd';v.preload='auto';/* מהדיסק: כתובת חדשה בכל פתיחה, כדי שכרום לא ישתמש בעותק ישן. טעינה שנכשלה: מנסים שוב */let F=VF;const L=n=>{if(n>1)F=VF;v.src=F+(n||location.protocol=='file:'?'?t='+Date.now():'')};let er=0;v.onerror=()=>{if(er<8)setTimeout(()=>{L(++er);v.load()},400)};v.oncanplay=()=>{if(vP&&S[cur].vid&&v.paused&&!v.ended)v.play().catch(()=>0)};/* מחשב בלי האצה לסרטונים מקבל גרסה קלה, 30 תמונות בשנייה */const mc=navigator.mediaCapabilities;(mc?mc.decodingInfo({type:'file',video:{contentType:'video/mp4; codecs="avc1.640032"',width:1920,height:1080,bitrate:3e6,framerate:60}}):Promise.reject()).then(q=>{if(!q.smooth||!q.powerEfficient)F=VF30}).catch(()=>0).then(()=>{if(!v.src)L(0)});const vb=document.createElement('canvas');vb.id='vb';vb.width=vb.height=8;VO=document.createElement('div');VO.id='vo';VD=v;S[i].g.push([{k:'wait',ms:60}]);st.append(vb,v,VO)}
 const vidPlay=()=>{vP=true;VD.play().catch(()=>{VD.muted=true;VD.play().catch(()=>0)})};
 /* השכבות שמתחת ומעל הסרטון רחבות ממנו ב-400 לכל צד, כדי שהמשולש יכסה גם מסך שאינו 16:9 */
 function vidClip(u){const vb=$('#vb');if(u>=1){VD.style.clipPath=vb.style.clipPath='';VO.style.opacity=0;return}const e=E.mo(u),k=Math.exp(Math.log(17)*e),y=660-120*e,c=o=>"path('M"+shape('play',300,330).map(p=>(960+o+p[0]*k*(1+q)).toFixed(1)+' '+(y+o+p[1]*k*(1-q)).toFixed(1)).join('L')+"Z')";VD.style.clipPath=c(0);VO.style.clipPath=vb.style.clipPath=c(400);VO.style.opacity=VD.readyState>1?1-sm(u,.44,.7):1}
@@ -485,6 +488,10 @@ function vidGo(dt){if(!VD)return;const vid=!!S[cur].vid&&stp==S[cur].g.length-1,
 function quote(){if(!S[cur].qt)return;const sl=$('#s'+cur),P=(mv?[mv.m]:[]).concat(Q),n=Math.min(...P.filter(m=>m.li!=null).map(m=>m.li),stp?99:0),r=stp?P.find(m=>m.ln):{},q3=sl.querySelector('.q3'),on=r&&mv&&mv.m==r;let u=1;
  if(r){if(on){const c=loc('.q3');u=Math.max(0,Math.min(1,(c.x+c.w/2-A.x)/c.w))}else u=0}
  sl.querySelectorAll('.wq').forEach((e,i)=>e.classList.toggle('off',i<7?i>=n:!!r&&(!on||loc('.w'+i).x<A.x-20)));q3.querySelector('.ul').style.transform=`scaleX(${u})`;sl.querySelector('.q12').classList.toggle('full',!!r&&!on)}
+
+/* טלפון: נגיעה או החלקה ימינה קדימה, החלקה שמאלה אחורה (עברית: הבא נמצא משמאל). לא משפיע על עכבר */
+{let tx=0,ty=0,one=false;addEventListener('touchstart',e=>{one=e.touches.length==1;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(!one)return;const x=e.changedTouches[0].clientX-tx,y=e.changedTouches[0].clientY-ty;if(Math.abs(x)<45||Math.abs(x)<Math.abs(y)*1.5)return;if(x>0)go1();else prev()},{passive:true})}
 /* סצנות קצרות, כל אחת פעם אחת. האביזרים אפורים, והכדור הוא היחיד שצבעוני */
 let S2k='',S2T=0,S2p=0;const ease=(a,b)=>E.back(Math.max(0,Math.min(1,(S2T-a)/b))),near=(x,y,r=26)=>Math.hypot(A.x-x,A.y-y)<r;
 const G='var(--g1)',G2='var(--g2)';
